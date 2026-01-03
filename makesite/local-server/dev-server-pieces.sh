@@ -16,6 +16,7 @@ tmux split-window -d -b -v \
      VITE_LESSON_SPECIMENS_BASE=http://localhost:8128 \
      VITE_STATIC_BLOBS_BASE=http://localhost:8129 \
      VITE_DEMO_CATALOGUE_BASE=http://localhost:8130 \
+     VITE_MICROBIT_BASE=http://localhost:8131 \
      VITE_LIVE_RELOAD_WEBSOCKET=yes \
      VITE_VERSION_TAG=local-development-build \
      "$PYTCH_LOCAL_SERVER_DIR"/dev-server-webapp.sh
@@ -49,6 +50,12 @@ tmux split-window -t 1 \
      PYTCH_REPO_BASE="$PYTCH_REPO_BASE" \
      PYTCH_LOCAL_SERVER_DIR="$PYTCH_LOCAL_SERVER_DIR" \
      "$PYTCH_LOCAL_SERVER_DIR"/dev-server-demo-catalogue.sh
+
+tmux split-window -t 0 \
+     env \
+     PYTCH_REPO_BASE="$PYTCH_REPO_BASE" \
+     PYTCH_LOCAL_SERVER_DIR="$PYTCH_LOCAL_SERVER_DIR" \
+     "$PYTCH_LOCAL_SERVER_DIR"/dev-server-microbit.sh
 
 exec \
      env \
